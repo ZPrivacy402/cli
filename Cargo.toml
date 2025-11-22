@@ -1,0 +1,78 @@
+[package]
+name = "zprivacy402"
+version = "1.0.0"
+edition = "2021"
+authors = ["ZPrivacy402 Team <dev@zprivacy402.com>"]
+description = "Command-line interface for ZPrivacy402 Risk Engine with zk-STARK proofs"
+repository = "https://github.com/ZPrivacy402/cli"
+license = "MIT"
+keywords = ["cli", "blockchain", "zk-stark", "risk-engine", "solana"]
+categories = ["command-line-utilities", "cryptography"]
+
+[dependencies]
+# CLI Framework
+clap = { version = "4.4", features = ["derive", "cargo", "env"] }
+dialoguer = "0.11"
+indicatif = "0.17"
+console = "0.15"
+colored = "2.1"
+
+# Async Runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Cryptography & zk-STARKs
+winterfell = "0.8"
+sha2 = "0.10"
+blake3 = "1.5"
+
+# Solana Integration
+solana-sdk = "1.17"
+solana-client = "1.17"
+
+# Error Handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# HTTP Client
+reqwest = { version = "0.11", features = ["json"] }
+
+# Configuration
+config = "0.13"
+directories = "5.0"
+
+# Date/Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Table Formatting
+tabled = "0.15"
+comfy-table = "7.1"
+
+# File System
+walkdir = "2.4"
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.0"
+tempfile = "3.8"
+
+[[bin]]
+name = "zprivacy402"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0

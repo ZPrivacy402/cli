@@ -1,0 +1,32 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Config (local development)
+.zprivacy402.toml
+config.toml
+
+# Test outputs
+*.json
+*.proof
+test_data/
+
+# Logs
+*.log
